@@ -3,6 +3,11 @@ from app.repositories.user_repository import UserRepository
 
 user_bp = Blueprint('user_bp', __name__)
 
+# Página principal (Home)
+@user_bp.route('/', methods=['GET'])
+def home():
+    return render_template('home.html')
+
 # Listar usuarios (GET /users)
 @user_bp.route('/users', methods=['GET'])
 def list_users():
@@ -27,13 +32,13 @@ def create_user():
     UserRepository.create(data)
     return redirect(url_for('user_bp.list_users'))
 
-# Obtener un usuario específico por ID (GET /users/<id>)
+# Obtener un usuario específico por ID - Vista Jinja2 (GET /users/<id>)
 @user_bp.route('/users/<int:user_id>', methods=['GET'])
 def get_user(user_id):
     user = UserRepository.get_by_id(user_id)
     if not user:
         return "Usuario no encontrado", 404
-    return f"<h1>Detalle del Usuario</h1><p><b>Nombre:</b> {user.given_name} {user.family_name}</p><p><b>DNI:</b> {user.dni}</p><p><b>Email:</b> {user.email}</p><br><a href='/users'>Volver</a>"
+    return render_template('user_detail.html', user=user)
 
 # Formulario de actualización (GET /users/<id>/edit) y Actualizar (POST /users/<id>)
 @user_bp.route('/users/<int:user_id>/edit', methods=['GET'])

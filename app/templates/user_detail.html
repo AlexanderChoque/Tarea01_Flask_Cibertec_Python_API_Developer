@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del Usuario</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 8px; max-width: 500px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        h2 { color: #007bff; margin-top: 0; }
+        p { font-size: 16px; line-height: 1.5; }
+        .btn-back { display: inline-block; margin-top: 20px; background-color: #6c757d; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Detalles del Usuario</h2>
+        <p><b>ID:</b> {{ user.id }}</p>
+        <p><b>DNI:</b> {{ user.dni }}</p>
+        <p><b>Nombres:</b> {{ user.given_name }}</p>
+        <p><b>Apellidos:</b> {{ user.family_name }}</p>
+        <p><b>Email:</b> {{ user.email }}</p>
+        <p><b>Teléfono:</b> {{ user.phone_number or 'No registrado' }}</p>
+        <p><b>Dirección:</b> {{ user.address or 'No registrada' }}</p>
+        <p><b>Registrado el:</b> {{ user.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+        
+        <a href="/users" class="btn-back">← Volver al listado</a>
+    </div>
+</body>
+</html>
