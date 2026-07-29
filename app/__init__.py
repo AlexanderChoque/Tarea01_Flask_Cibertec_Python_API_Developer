@@ -1,16 +1,19 @@
 from flask import Flask
 from app.config import Config
+from app.database import db
 
 def create_app():
-    """Fábrica de la aplicación Flask (Application Factory)."""
     app = Flask(__name__)
-    
-    # Cargar la configuración desde la clase Config
     app.config.from_object(Config)
 
-    # Ruta de prueba temporal para verificar que todo funciona
+    # Inicializar la base de datos con la app
+    db.init_app(app)
+
+    # Importar los modelos para que SQLAlchemy los reconozca
+    from app.models.user import User
+
     @app.route("/")
     def index():
-        return "¡Aplicación Flask configurada correctamente con variables de entorno!"
+        return "¡Modelo User y Base de datos configurados correctamente!"
 
     return app
