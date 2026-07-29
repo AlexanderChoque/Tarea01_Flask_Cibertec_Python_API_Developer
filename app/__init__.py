@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, redirect, url_for
 from app.config import Config
 from app.database import db
 
@@ -6,14 +6,17 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    # Inicializar la base de datos con la app
     db.init_app(app)
 
-    # Importar los modelos para que SQLAlchemy los reconozca
-    from app.models.user import User
+    with app.app_context():
+        db.create_all()
+
+    # Registrar el Blueprint de usuarios
+    from app.routes.user_routes import user_bp
+    app.register_blueprint(user_bp)
 
     @app.route("/")
     def index():
-        return "¡Modelo User y Base de datos configurados correctamente!"
+        return redirect(url_for('user_bp.list_users'))
 
     return app
