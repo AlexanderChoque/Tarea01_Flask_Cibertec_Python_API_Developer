@@ -66,3 +66,8 @@ def update_user(user_id):
 def delete_user(user_id):
     UserRepository.delete(user_id)
     return redirect(url_for('user_bp.list_users'))
+
+# Vista para consumir la API desde el frontend con HTMX
+@user_bp.route('/consume-api', methods=['GET'])
+def consume_api_view():
+    return render_template('consume_api.html')

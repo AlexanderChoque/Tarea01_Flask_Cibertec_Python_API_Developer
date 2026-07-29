@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consumo de API con HTMX</title>
+    <!-- Incluir HTMX desde CDN -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        .container { background: white; padding: 30px; border-radius: 8px; max-width: 700px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        button { background-color: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; }
+        button:hover { background-color: #0056b3; }
+        #user-result { margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 4px; }
+        ul { padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Consumo de Endpoints JSON mediante HTMX</h2>
+        <p>Haz clic en el botón para consultar los usuarios de la API en tiempo real sin recargar la página:</p>
+        
+        <!-- Botón que utiliza HTMX para hacer un GET al endpoint /api/users y cargar la respuesta en #user-result -->
+        <button hx-get="/api/users" hx-target="#user-result" hx-swap="innerHTML">
+            Cargar Usuarios vía API JSON
+        </button>
+
+        <div id="user-result">
+            <em>Los resultados aparecerán aquí...</em>
+        </div>
+
+        <br>
+        <a href="/users">← Volver al CRUD tradicional</a>
+    </div>
+</body>
+</html>
