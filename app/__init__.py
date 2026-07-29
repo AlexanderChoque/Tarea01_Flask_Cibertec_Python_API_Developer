@@ -1,6 +1,8 @@
 from flask import Flask, redirect, url_for
 from app.config import Config
 from app.database import db
+from app.routes.user_routes import user_bp
+from app.routes.api_routes import api_bp
 
 def create_app():
     app = Flask(__name__)
@@ -8,15 +10,13 @@ def create_app():
 
     db.init_app(app)
 
+    # ESTO ES LO QUE CREA LA BASE DE DATOS Y LA TABLA AUTOMÁTICAMENTE
     with app.app_context():
         db.create_all()
 
     # Registrar Blueprints
-    from app.routes.user_routes import user_bp
-    from app.routes.api_routes import api_bp
-    
     app.register_blueprint(user_bp)
-    app.register_blueprint(api_bp)  # Prefijo /api configurado internamente
+    app.register_blueprint(api_bp)
 
     @app.route("/")
     def index():
