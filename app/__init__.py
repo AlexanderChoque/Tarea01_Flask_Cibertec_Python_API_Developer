@@ -11,9 +11,12 @@ def create_app():
     with app.app_context():
         db.create_all()
 
-    # Registrar el Blueprint de usuarios
+    # Registrar Blueprints
     from app.routes.user_routes import user_bp
+    from app.routes.api_routes import api_bp
+    
     app.register_blueprint(user_bp)
+    app.register_blueprint(api_bp)  # Prefijo /api configurado internamente
 
     @app.route("/")
     def index():
